@@ -14,12 +14,12 @@
 
 **Purpose**: ディレクトリ構造の作成と依存関係の初期化
 
-- [ ] T001 backendのディレクトリ構造を作成する（`backend/src/domain/`, `backend/src/application/`, `backend/src/infrastructure/`, `backend/src/interface/api/routes/`, `backend/tests/unit/`, `backend/tests/integration/`）
-- [ ] T002 `backend/requirements.txt`にFastAPI・google-adk>=1.26.0・uvicorn[standard]・sse-starlette・python-dotenvを追加し、`backend/pyproject.toml`でruffを設定する
-- [ ] T003 [P] `frontend/`にVite + React + TypeScript プロジェクトを初期化し、react-markdown・remark-gfmを追加する（`frontend/package.json`）
-- [ ] T004 [P] `backend/.env.example`と`frontend/.env.example`を作成し、`GOOGLE_API_KEY`プレースホルダーを記載する
-- [ ] T005 [P] `backend/`にruff設定（`pyproject.toml`の`[tool.ruff]`セクション）とPre-commitフックを追加する
-- [ ] T006 [P] `frontend/`にESLint・Prettier設定（`frontend/.eslintrc.json`・`frontend/.prettierrc`）を追加する
+- [x] T001 backendのディレクトリ構造を作成する（`backend/src/domain/`, `backend/src/application/`, `backend/src/infrastructure/`, `backend/src/interface/api/routes/`, `backend/tests/unit/`, `backend/tests/integration/`）
+- [x] T002 `backend/requirements.txt`にFastAPI・google-adk>=1.26.0・uvicorn[standard]・sse-starlette・python-dotenvを追加し、`backend/pyproject.toml`でruffを設定する
+- [x] T003 [P] `frontend/`にVite + React + TypeScript プロジェクトを初期化し、react-markdown・remark-gfmを追加する（`frontend/package.json`）
+- [x] T004 [P] `backend/.env.example`と`frontend/.env.example`を作成し、`GOOGLE_API_KEY`プレースホルダーを記載する
+- [x] T005 [P] `backend/`にruff設定（`pyproject.toml`の`[tool.ruff]`セクション）とPre-commitフックを追加する
+- [x] T006 [P] `frontend/`にESLint・Prettier設定（`frontend/.eslintrc.json`・`frontend/.prettierrc`）を追加する
 
 ---
 
@@ -29,12 +29,12 @@
 
 **⚠️ CRITICAL**: フェーズ2完了まで全ユーザーストーリーはブロック
 
-- [ ] T007 `backend/src/domain/message.py`にMessageエンティティを定義する（id, role, content, created_at, search_results フィールド。contentは500文字以内のバリデーション付き）
-- [ ] T008 [P] `backend/src/domain/search_result.py`にSearchResult値オブジェクトを定義する（url, title, snippet フィールド）
-- [ ] T009 `backend/src/infrastructure/adk_agent.py`にADK LlmAgent（model="gemini-2.5-flash"・tools=[google_search]）とInMemorySessionServiceを初期化する
-- [ ] T010 `backend/src/interface/api/main.py`にFastAPIアプリを作成し、CORSミドルウェア（localhost:5173を許可）とルーターを登録する
-- [ ] T011 [P] `frontend/src/App.tsx`にベースレイアウトを実装し、ChatWindowコンポーネントのマウントポイントを設定する
-- [ ] T012 [P] `frontend/src/services/chat_api.ts`にAPIベースURL定数とセッションID管理（sessionStorage）のスケルトンを実装する
+- [x] T007 `backend/src/domain/message.py`にMessageエンティティを定義する（id, role, content, created_at, search_results フィールド。contentは500文字以内のバリデーション付き）
+- [x] T008 [P] `backend/src/domain/search_result.py`にSearchResult値オブジェクトを定義する（url, title, snippet フィールド）
+- [x] T009 `backend/src/infrastructure/adk_agent.py`にADK LlmAgent（model="gemini-2.5-flash"・tools=[google_search]）とInMemorySessionServiceを初期化する
+- [x] T010 `backend/src/interface/api/main.py`にFastAPIアプリを作成し、CORSミドルウェア（localhost:5173を許可）とルーターを登録する
+- [x] T011 [P] `frontend/src/App.tsx`にベースレイアウトを実装し、ChatWindowコンポーネントのマウントポイントを設定する
+- [x] T012 [P] `frontend/src/services/chat_api.ts`にAPIベースURL定数とセッションID管理（sessionStorage）のスケルトンを実装する
 
 **Checkpoint**: 基盤完成 — US1・US2の実装を開始可能
 
@@ -48,14 +48,14 @@
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] `backend/src/application/chat_service.py`にChatService.send_message()を実装する（ADK runner.run_async()を呼び出し、SSEチャンクをyieldするジェネレーターを返す）
-- [ ] T014 [US1] `backend/src/interface/api/routes/messages.py`にPOST /api/messagesルートを実装する（X-Session-IdヘッダーでセッションIDを受け取り、SSEストリームをEventSourceResponseで返す）
-- [ ] T015 [P] [US1] `frontend/src/components/MessageInput.tsx`にテキスト入力フォームを実装する（500文字上限・送信ボタン・Enterキー送信・超過時エラー表示）
-- [ ] T016 [P] [US1] `frontend/src/components/SearchSources.tsx`に参照リンク一覧を実装する（title・URLをリンク表示。sources SSEイベント受信後に表示）
-- [ ] T017 [US1] `frontend/src/components/MessageList.tsx`にメッセージ一覧を実装する（react-markdown + remark-gfmでMarkdownレンダリング）
-- [ ] T018 [US1] `frontend/src/components/ChatWindow.tsx`にチャットUI全体を実装する（MessageList・MessageInput・SearchSourcesを統合）
-- [ ] T019 [US1] `frontend/src/services/chat_api.ts`にSSEストリームハンドラーを実装する（fetch + ReadableStream。chunk/sources/doneイベントを処理）
-- [ ] T020 [US1] `backend/src/application/chat_service.py`に検索API失敗時のエラーハンドリングを追加する（FR-006: 例外キャッチ → 503レスポンス返却、フォールバック回答なし）
+- [x] T013 [US1] `backend/src/application/chat_service.py`にChatService.send_message()を実装する（ADK runner.run_async()を呼び出し、SSEチャンクをyieldするジェネレーターを返す）
+- [x] T014 [US1] `backend/src/interface/api/routes/messages.py`にPOST /api/messagesルートを実装する（X-Session-IdヘッダーでセッションIDを受け取り、SSEストリームをEventSourceResponseで返す）
+- [x] T015 [P] [US1] `frontend/src/components/MessageInput.tsx`にテキスト入力フォームを実装する（500文字上限・送信ボタン・Enterキー送信・超過時エラー表示）
+- [x] T016 [P] [US1] `frontend/src/components/SearchSources.tsx`に参照リンク一覧を実装する（title・URLをリンク表示。sources SSEイベント受信後に表示）
+- [x] T017 [US1] `frontend/src/components/MessageList.tsx`にメッセージ一覧を実装する（react-markdown + remark-gfmでMarkdownレンダリング）
+- [x] T018 [US1] `frontend/src/components/ChatWindow.tsx`にチャットUI全体を実装する（MessageList・MessageInput・SearchSourcesを統合）
+- [x] T019 [US1] `frontend/src/services/chat_api.ts`にSSEストリームハンドラーを実装する（fetch + ReadableStream。chunk/sources/doneイベントを処理）
+- [x] T020 [US1] `backend/src/application/chat_service.py`に検索API失敗時のエラーハンドリングを追加する（FR-006: 例外キャッチ → 503レスポンス返却、フォールバック回答なし）
 
 **Checkpoint**: US1完了 — 単独で質問・検索・ストリーミング回答の動作を確認できる（MVP）
 
@@ -69,11 +69,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] `backend/src/application/chat_service.py`のsend_message()をセッション対応に拡張する（ADK InMemorySessionServiceのsession_idをX-Session-Idヘッダーで受け取り、会話履歴を引き継ぐ）
-- [ ] T022 [US2] `backend/src/interface/api/routes/messages.py`にGET /api/messagesルートを実装する（セッション内の全メッセージをJSON返却）
-- [ ] T023 [US2] `backend/src/interface/api/routes/session.py`にDELETE /api/sessionルートを実装する（セッション削除・200レスポンス返却）
-- [ ] T024 [US2] `frontend/src/services/chat_api.ts`のsessionStorage管理を完成させる（初回アクセス時にUUID生成・以降は同一IDを使用。sendMessage/clearSessionにsession_idを付与）
-- [ ] T025 [US2] `frontend/src/components/ChatWindow.tsx`にセッションリセットボタンとメッセージ全履歴表示を追加する（DELETE /api/sessionを呼び出し、sessionStorageをクリアして画面をリセット）
+- [x] T021 [US2] `backend/src/application/chat_service.py`のsend_message()をセッション対応に拡張する（ADK InMemorySessionServiceのsession_idをX-Session-Idヘッダーで受け取り、会話履歴を引き継ぐ）
+- [x] T022 [US2] `backend/src/interface/api/routes/messages.py`にGET /api/messagesルートを実装する（セッション内の全メッセージをJSON返却）
+- [x] T023 [US2] `backend/src/interface/api/routes/session.py`にDELETE /api/sessionルートを実装する（セッション削除・200レスポンス返却）
+- [x] T024 [US2] `frontend/src/services/chat_api.ts`のsessionStorage管理を完成させる（初回アクセス時にUUID生成・以降は同一IDを使用。sendMessage/clearSessionにsession_idを付与）
+- [x] T025 [US2] `frontend/src/components/ChatWindow.tsx`にセッションリセットボタンとメッセージ全履歴表示を追加する（DELETE /api/sessionを呼び出し、sessionStorageをクリアして画面をリセット）
 
 **Checkpoint**: US2完了 — US1・US2が両方独立して動作する
 
@@ -83,10 +83,10 @@
 
 **Purpose**: 複数のユーザーストーリーに横断する品質向上
 
-- [ ] T026 [P] `backend/src/interface/api/routes/messages.py`に有害コンテンツ拒否ハンドリングを追加する（FR-005: ADKがrefusalを返した場合に400レスポンスとメッセージを返す）
-- [ ] T027 [P] `frontend/src/components/ChatWindow.tsx`にストリーミング中のローディングインジケーターを追加する（テキスト生成中はスピナー表示）
-- [ ] T028 [P] `backend/src/interface/api/main.py`に30分TTLセッション削除のバックグラウンドタスクを追加する（FastAPI lifespan + asyncio.create_task）
-- [ ] T029 `quickstart.md`の手順に従ってエンドツーエンドの動作検証を実行する
+- [x] T026 [P] `backend/src/interface/api/routes/messages.py`に有害コンテンツ拒否ハンドリングを追加する（FR-005: ADKがrefusalを返した場合に400レスポンスとメッセージを返す）
+- [x] T027 [P] `frontend/src/components/ChatWindow.tsx`にストリーミング中のローディングインジケーターを追加する（テキスト生成中はスピナー表示）
+- [x] T028 [P] `backend/src/interface/api/main.py`に30分TTLセッション削除のバックグラウンドタスクを追加する（FastAPI lifespan + asyncio.create_task）
+- [x] T029 `quickstart.md`の手順に従ってエンドツーエンドの動作検証を実行する
 
 ---
 
