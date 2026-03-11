@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .routes import messages, session
-from ....infrastructure.adk_agent import session_service, APP_NAME
+from ...infrastructure.adk_agent import session_service, APP_NAME
 
 load_dotenv()
 
@@ -17,7 +17,7 @@ SESSION_TTL_MINUTES = 30
 async def _cleanup_expired_sessions() -> None:
     while True:
         await asyncio.sleep(60)
-        cutoff = datetime.utcnow() - timedelta(minutes=SESSION_TTL_MINUTES)
+        cutoff = (datetime.utcnow() - timedelta(minutes=SESSION_TTL_MINUTES)).timestamp()
         sessions = await session_service.list_sessions(app_name=APP_NAME, user_id="default")
         for s in sessions.sessions:
             last = s.last_update_time

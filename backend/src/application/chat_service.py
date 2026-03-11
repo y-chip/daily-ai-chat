@@ -45,7 +45,7 @@ async def send_message(
             else:
                 # 最終レスポンス: grounding metadata から検索ソースを抽出
                 if event.content:
-                    for part in event.content.parts:
+                    for part in (event.content.parts or []):
                         if part.text:
                             full_text += part.text
                             yield {"type": "chunk", "text": part.text}
@@ -53,7 +53,7 @@ async def send_message(
                 # grounding metadata (Google Search citations)
                 metadata = getattr(event, "grounding_metadata", None)
                 if metadata:
-                    for chunk in getattr(metadata, "grounding_chunks", []):
+                    for chunk in (getattr(metadata, "grounding_chunks", None) or []):
                         web = getattr(chunk, "web", None)
                         if web:
                             sources.append(
